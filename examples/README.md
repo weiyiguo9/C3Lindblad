@@ -30,6 +30,19 @@ Use `junction.gpu_timing` with the junction N4 inputs, or `--rank S13` for the s
 
 For SIAM steady states and S13/S135 spectra at $U=2,4,6,8,10$, run `siam_ed.gpu --output /path/to/results`, reusing the archived bath. Use `--U` to override the interaction list.
 
+## Minimal two-orbital matrix bath
+
+[06_eg_matrix.py](basic/06_eg_matrix.py) uses a synthetic pair of noncommuting
+orbital matrices. It fits filled and empty modes, then computes the full
+2 × 2 Matsubara self-energy. The example needs the matrix API in the
+[RealTimeBath fork](https://github.com/weiyiguo9/RealTimeBath/tree/matrix-bath),
+not the scalar-only release. After installing C3L, run:
+
+```sh
+python -m pip install --no-deps --force-reinstall git+https://github.com/weiyiguo9/RealTimeBath.git@matrix-bath
+python examples/basic/06_eg_matrix.py
+```
+
 ## CPU and GPU solvers
 
 The JAX drivers accept `--device cpu|gpu`, defaulting to `gpu`. Static residuals/JVPs, GMRES, EOM actions and resident Arnoldi use the selected device with the same equations and tolerances. The standard C3L installation includes JAX and, on supported Linux systems, its CUDA 13 GPU dependencies. GPU execution requires a compatible NVIDIA GPU and driver.
